@@ -1,4 +1,4 @@
-# Welcome to the scalable_transfer_learning wiki!
+# Scalable Transfer Learning
 
 The project is to implement a scalable version of a solution to a problem known as sampling bias correction. In machine learning, a training set is used to learn a hypothesis. This hypothesis is tested on a test dataset assuming that the given dataset exhibits similar data distribution as the training set. However in many real-world scenarios, this assumption does not hold. Empirical data distribution of the training and test set may be different.
 
