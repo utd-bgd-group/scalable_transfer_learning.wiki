@@ -1,6 +1,6 @@
 ## How to Fork a Repository and Create Pull Requests
 
-1. Identify the Github Repository that you want to contribute to, and click the "Fork" button to create a clone of the repository in your own Github account:
+1. Identify the Github Repository that you want to contribute to, and click the "Fork" button to create a clone of the repository in your own Github account
 
 2. This will create an exact copy of the repository in your own account
 
