@@ -22,5 +22,5 @@ Considering that bagging is applicable on both training and test datasets, your 
 
 For more details on the problem, please refer to the following papers.
 * [1) Gretton, Arthur, Alex Smola, Jiayuan Huang, Marcel Schmittfull, Karsten Borgwardt, and Bernhard Schölkopf. "Covariate shift by kernel mean matching." Dataset shift in machine learning 3, no. 4 (2009): 5.](http://www.gatsby.ucl.ac.uk/~gretton/papers/covariateShiftChapter.pdf)
-* [2) Miao, Yun-Qian, Ahmed K. Farahat, and Mohamed S. Kamel. "Ensemble Kernel Mean Matching." In Data Mining (ICDM), 2015 IEEE International Conference on, pp. 330-338. IEEE, 2015.](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=7373337&tag=1)
+* [2) Miao, Yun-Qian, Ahmed K. Farahat, and Mohamed S. Kamel. "Ensemble Kernel Mean Matching." In Data Mining (ICDM), 2015 IEEE International Conference on, pp. 330-338. IEEE, 2015.](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7373337)
 
