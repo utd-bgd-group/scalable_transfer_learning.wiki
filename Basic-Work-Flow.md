@@ -22,9 +22,7 @@
   $ git checkout master
   ```
 
-6. At this point, we will push the branch to the remote repository. For this we will first check the branch name with the new feature as well as the git remote repository aliases. 
-
-Then we will push the changes using git push [git-remote-alias] [branch-name](It's highly recommended that all collaborators squash all their commits into one commit before push to origin):
+6. At this point, we will push the branch to the remote repository. For this we will first check the branch name with the new feature as well as the git remote repository aliases. Then we will push the changes using git push [git-remote-alias] [branch-name](It's highly recommended that all collaborators squash all their commits into one commit before push to origin):
   ```bash
   $ git branch
   * master
