@@ -33,7 +33,7 @@
   $ git push origin readme
   ```
 
-7. In our forked repository Github page, we will change to the branch with the new feature and then hit the "Pull Request" button.
+7. In our forked repository Github page, we will change to '''the branch with the new feature''' and then hit the "Pull Request" button.
 
 8. After submitting the pull request, it will directly take us to the original repository's pull request page. We will see our pull request, both as a new issue as well as a new pull request.
 
