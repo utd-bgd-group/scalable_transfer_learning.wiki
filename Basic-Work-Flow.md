@@ -10,7 +10,12 @@
   $ cd [folder-name]
   ```
 
-4. Generally, we will create a new git branch for each new feature (Before doing that, make sure that the utd-bgd-group:master and your local master are ___in-sync___, if they are not in-sync, you need to pull the latest code from utd-bgd-group:master, and merge with your local master). This is a good practice because in the future if we further update the branch after some discussions, the pull request will be automatically updated. Let's create a new branch to make a very simple change to amend the readme.md file:
+4.  Before we start working on a feature, make sure that the utd-bgd-group:master and our local master are **in-sync**, if they are not in-sync, we need to pull the latest code from utd-bgd-group:master, and merge with our local master). 
+  ```bash
+  $ git remote add group git@github.com:utd-bgd-group/scalable_transfer_learning.git
+  $ git pull group master
+  ```
+  Next, we will create a new git branch for each new feature. This is a good practice because in the future if we further update the branch after some discussions, the pull request will be automatically updated. Let's create a new branch to make a very simple change to amend the readme.md file:
   ```bash
   $ git checkout -b [new-feature]
   ```
@@ -24,7 +29,7 @@
 
 6. At this point, we will push the branch to the remote repository. For this we will first check the branch name with the new feature as well as the git remote repository aliases. Then we will push the changes using git push [git-remote-alias] [branch-name]
 
-  Note: It's highly recommended that all collaborators squash all local commits into one single commit before push to origin.
+  **Note:** It's highly recommended that all collaborators squash all local commits into one single commit before push to origin.
   ```bash
   $ git branch
   * master
