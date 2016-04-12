@@ -1,26 +1,48 @@
-# Scalable Transfer Learning
+## How to Fork a Repository and Create Pull Requests (v2.0)
 
-The project is to implement a scalable version of a solution to a problem known as sampling bias correction. In machine learning, a training set is used to learn a hypothesis. This hypothesis is tested on a test dataset assuming that the given dataset exhibits similar data distribution as the training set. However in many real-world scenarios, this assumption does not hold. Empirical data distribution of the training and test set may be different.
+1. Identify the Github Repository that you want to contribute to, and click the "Fork" button to create a clone of the repository in your own Github account
 
-Generally, if the two datasets are unrelated, it is not possible to learn a good model (hypothesis). But if you consider that the class conditional probability distributions are the same between training and test datasets, i.e. P(Y | X) are the same, then the only change is the marginal distribution P(X).
+2. This will create an exact copy of the repository in your own account
 
-* X  is the set of features and Y is the class label. Note that P(X,Y) = P(Y|X) * P(X).
+3. Choose the SSH URL so that it will ask for your SSH key passphrase instead of the username and password each time you git push or git pull. Next, we will clone this repository to our local machine:
+  ```bash
+  $ git clone [ssh-url] [folder-name]
+  $ cd [folder-name]
+  ```
 
-In this scenario, it is possible to consider P(X_tr) = B * P(X_te).
+4.  Before we start working on a feature, make sure that the utd-bgd-group:master and our local master are **in-sync**, if they are not in-sync, we need to pull the latest code from utd-bgd-group:master, and merge with our local master). 
+  ```bash
+  $ git remote add group git@github.com:utd-bgd-group/scalable_transfer_learning.git
+  $ git pull group master
+  ```
+  Next, we will create a new git branch for each new feature. This is a good practice because in the future if we further update the branch after some discussions, the pull request will be automatically updated. Let's create a new branch to make a very simple change to amend the readme.md file:
+  ```bash
+  $ git checkout -b [new-feature]
+  ```
 
-* X_tr = data instances (covariates) from training data.
+5. After making the relevant additions to build the new features, we will just commit the new changes and checkout to the git master branch:
+  ```bash
+  $ git add .
+  $ git commit -m "information added in readme"
+  $ git checkout master
+  ```
 
-* X_te = data instances (covariates) from test data.
+6. At this point, we will push the branch to the remote repository. For this we will first check the branch name with the new feature as well as the git remote repository aliases. Then we will push the changes using git push [git-remote-alias] [branch-name]
 
-* B = constant.
+  **Note:** It's highly recommended that all collaborators squash all local commits into one single commit before push to origin.
+  ```bash
+  $ git branch
+  * master
+  readme
+  $ git remote -v
+  origin  git@github.com:[forked-repo-owner-username]/[repo-name].git (fetch)
+  origin  git@github.com:[forked-repo-owner-username]/[repo-name].git (push)
+  $ git push origin readme
+  ```
 
-The problem is to find B.
+7. In our forked repository Github page, we will change to **the branch with the new feature** and then hit the "Pull Request" button.
 
-Multiple methods have been proposed to solve for B. Particularly, a method known as "Kernel Mean Matching" approximates B with a quadratic program. Unfortunately, the quadratic program does not scale well with large datasets, especially when training set size is large. Therefore, we can use a common technique called bagging (bootstrap with aggregation) to address this challenge. Bagging is a technique in machine learning that is known to perform well on unstable estimators. In this case, the basic idea is to sample a subset of data instances and estimate required values. Repeat this for a sufficiently large number of samples, and combine the estimations from each sample to give a final output.
+8. After submitting the pull request, it will directly take us to the original repository's pull request page. We will see our pull request, both as a new issue as well as a new pull request.
 
-Considering that bagging is applicable on both training and test datasets, your primary task is to design a strategy so that this quadratic program (which is the estimator in question) can be run on large number of samples from both training and test datasets on Apache Spark. We will provide you with the datasets and a basic quadratic program (in python) to perform Kernel Mean Matching. You are to design the bagging mechanism and data synchronization to compute the overall result.
-
-For more details on the problem, please refer to the following papers.
-* [1) Gretton, Arthur, Alex Smola, Jiayuan Huang, Marcel Schmittfull, Karsten Borgwardt, and Bernhard Schölkopf. "Covariate shift by kernel mean matching." Dataset shift in machine learning 3, no. 4 (2009): 5.](http://www.gatsby.ucl.ac.uk/~gretton/papers/covariateShiftChapter.pdf)
-* [2) Miao, Yun-Qian, Ahmed K. Farahat, and Mohamed S. Kamel. "Ensemble Kernel Mean Matching." In Data Mining (ICDM), 2015 IEEE International Conference on, pp. 330-338. IEEE, 2015.](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7373337)
+9. After the discussion, it might be possible that the forked repository's owner might want to add changes to the new feature. In this case, we will checkout to the same branch in our local machine, commit it, and push it back to Github. When we visit the pull request page of the original repository, it will be automatically updated!
 
