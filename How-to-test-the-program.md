@@ -47,6 +47,9 @@ optional arguments:
 **Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.**
 
    fix m = 20, then s = (N - 1000) / m
+   
+   m = 20 could be very slow, since sample size is big
+
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
