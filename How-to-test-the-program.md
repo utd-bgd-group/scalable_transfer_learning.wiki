@@ -37,45 +37,57 @@ optional arguments:
 #### Q1: take m samples from train, take entire test (m pairs in total). 
    ___Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.___
 
-   train bag size = (N - 1000) / m
+   fix m = 20, then s = (N - 1000) / m
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
-   or fix the bag size
+   or fix the s = 600, then m = (N - 1000) / 600
+   ```bash
+      spark-submit run.py -b 1 -t 1000 -r -s 600
+   ```
+   or fix both: s = 600, m = 20
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -s 600 -m 20
    ```
 
 #### Q2: take entire train, take n samples from test (n pairs in total).
-   test bag size = (N - 1000) / n
+   fix n = 20, then s = (N - 1000) / n
    ```bash
       spark-submit run.py -b 2 -t 1000 -n 20
    ```
-   or fix the bag size to 600
+   or fix the s = 600, then n = (N - 1000) / s
    ```bash
-      spark-submit run.py -b 2 -t 1000 -s 600 -n 20
+      spark-submit run.py -b 2 -t 1000 -s 600
+   ```
+   or fix both: s = 600, n = 20
+   ```bash
+      spark-submit run.py -b 2 -t 1000 -r -s 600 -n 20
    ```
 
 #### Q3: take m samples from train, take n samples from test, do cartesian product pairing (m * n pairs in total).
-   train bag size = 12000 / m
-
-   test bag size = (N - 12000) / n
+   fix m = 10, n = 10, then train_s = 12000 / m, test_s = (N - 12000) / n
    ```bash
       spark-submit run.py -b 3 -t 12000 -m 10 -n 10
    ```
-   or fix the bag size to 600
+   or fix s = 600, then m = 12000 /s, n = (N - 12000) / s
+   ```bash
+      spark-submit run.py -b 3 -t 12000 -s 600
+   ``` 
+   or fix both s = 600, m = 10, n = 10
    ```bash
       spark-submit run.py -b 3 -t 12000 -s 600 -m 10 -n 10
    ``` 
 
 #### Q4: take min(m,n) samples each from train and test (min(m,n) pairs in total).
-   train bag size = 12000 / m
-
-   test bag size = (N - 12000) / n
+   fix m = 10, n = 10, then train_s = 12000 / m, test_s = (N - 12000) / n
    ```bash
       spark-submit run.py -b 4 -t 12000 -m 10 -n 10
    ```
-   or fix the bag size to 600
+   or fix the bag size to 600, then m = 12000 /s, n = (N - 12000) / s
    ```bash
-      spark-submit run.py -b 4 -t 12000 -s 600 -m 10 -n 10
+      spark-submit run.py -b 4 -t 12000 -s 600
+   ``` 
+   or fix both s = 600, m = 10, n = 10
+   ```bash
+      spark-submit run.py -b 3 -t 12000 -s 600 -m 10 -n 10
    ``` 
