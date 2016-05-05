@@ -8,7 +8,7 @@ export PATH=$PYTHONHOME/bin:$PATH
 ``` 
 
 ### 1. Checkout the repo, upload run.py, dataset/ and lib/ to cs6360 server
-It's unnecessary to upload the entire datasets, so we can just keep powersupply.arff in dataset/ and upload.
+**It's unnecessary to upload the entire datasets, so we can just keep powersupply.arff in dataset/ and upload.**
 
 ### 2. Export the library file into a zip folder:
 
