@@ -10,7 +10,7 @@ It's unnecessary to upload the entire datasets, so we can just keep powersupply.
 
 #### Usage:
 ```bash
-usage: test.py [-h] [-b {1,2,3,4}] [-t TRAINING] [-r] [-s BAG_SIZE]
+usage: run.py [-h] [-b {1,2,3,4}] [-t TRAINING] [-r] [-s BAG_SIZE]
                [-m TRAIN_SAMPLES] [-n TEST_SAMPLES] [-i INPUT] [-o OUTPUT]
                [-v]
 
