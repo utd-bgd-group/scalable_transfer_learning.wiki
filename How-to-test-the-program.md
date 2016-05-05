@@ -107,15 +107,17 @@ The goal of our experiments is to tweak no_samples(m) and bag_size(s) to get the
 #### Split Plans:
 For dataset powersupply.arff, how should we split the data set?
 
-#### for Q1: big train set + small test set
+#### for Q1: big train set + small test set (use -t 1000 -r)
 
 train, test = (N - 1000, 1000) (however, we can use bigger test set)
   
-#### for Q2: small train set + big test set
+#### for Q2: small train set + big test set (use -t 1000)
 
 train, test = (1000, N - 1000), the program will crash if I use a big train set(12000) to compute beta
 
-#### for Q3, and Q4: median train + median test (70% + 30%, 60% + 40%, 50% + 50%, 40% + 60%, 30% + 70%)
+#### for Q3, and Q4: median train + median test (use -t 12000)
+
+Other permutations include (70% + 30%, 60% + 40%, 50% + 50%, 40% + 60%, 30% + 70%) splits
 
 We may not have time to try all, so choose one split ratio. To start with, train, test = (12000, N - 12000) is probably fine.
 
