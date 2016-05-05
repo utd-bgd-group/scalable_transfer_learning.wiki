@@ -35,7 +35,7 @@ optional arguments:
 ```
 
 #### Q1: take m samples from train, take entire test (m pairs in total). 
-   ___Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.___
+**Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.**
 
    fix m = 20, then s = (N - 1000) / m
    ```bash
@@ -91,3 +91,54 @@ optional arguments:
    ```bash
       spark-submit run.py -b 3 -t 12000 -s 600 -m 10 -n 10
    ``` 
+
+### Our Test Plan:
+
+For dataset powersupply.arff, how should we split the data set?
+
+#### for Q1: big train set + small test set
+
+train, test = (N - 1000, 1000) (however, we can use bigger test set)
+  
+#### for Q2: small train set + big test set
+
+train, test = (1000, N - 1000), the program will crash if I use a big train set(12000) to compute beta
+
+#### for Q3, and Q4: median train + median test (70% + 30%, 60% + 40%, 50% + 50%, 40% + 60%, 30% + 70%)
+
+We may not have time to try all, so choose one split ratio. To start with, train, test = (12000, N - 12000) is fine.
+
+
+***
+
+#### Find best value of 'm' and 's' by running multiple experiments
+
+#### Q1 : 
+
+    a. fix m = [20, 40, 60, 80, 100]
+
+    b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
+
+#### Q2:
+
+    a. fix n = [20, 40, 60, 80, 100]
+
+    b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
+
+#### Q3:
+    a. fix m = [20, 40, 60, 80, 100], n = [20, 40, 60, 80, 100]
+
+    ___Note:___ depends on Q1 and Q2, use the best m and n
+
+    b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
+
+#### Q4:
+
+    a. fix m = [20, 40, 60, 80, 100], n = [20, 40, 60, 80, 100]
+
+    ___Note:___ depends on Q1 and Q2, use the best m and n
+
+    b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
+
+#### Choose a different dataset, repeat the above steps
+   
