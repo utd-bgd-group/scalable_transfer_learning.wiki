@@ -51,7 +51,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
-   Note: m = 20 could be very slow, since the sample size is big!
+*** Note: m = 20 could be very slow, since the sample size is big! ***
 
    or fix the s = 600, then m = (N - 1000) / 600
    ```bash
@@ -61,7 +61,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -s 600 -m 20
    ```
-   When sample size is small e.g. s=600, the program runs much faster!
+*** Empirically, when train sample size is small e.g. s=600, the program runs much faster! ***
 
 #### Q2: take entire train, take n samples from test (n pairs in total).
    fix n = 20, then s = (N - 1000) / n
