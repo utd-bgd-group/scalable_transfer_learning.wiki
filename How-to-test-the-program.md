@@ -7,6 +7,32 @@
    ```
 ### 3. Tweak no_samples(m) and bag_size(s) to get the lowest NMSE
 
+#### Usage:
+```bash
+usage: test.py [-h] [-b {1,2,3,4}] [-t TRAINING] [-r] [-s BAG_SIZE]
+               [-m TRAIN_SAMPLES] [-n TEST_SAMPLES] [-i INPUT] [-o OUTPUT]
+               [-v]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -b {1,2,3,4}, --bagging {1,2,3,4}
+                        bagging strategy
+  -t TRAINING, --training TRAINING
+                        size of trainning data
+  -r, --reverse         set -t as the size of test data
+  -s BAG_SIZE, --bag_size BAG_SIZE
+                        the sample size
+  -m TRAIN_SAMPLES, --train_samples TRAIN_SAMPLES
+                        number of samples from training
+  -n TEST_SAMPLES, --test_samples TEST_SAMPLES
+                        number of samples from test
+  -i INPUT, --input INPUT
+                        default input file
+  -o OUTPUT, --output OUTPUT
+                        default output file
+  -v, --verbose         verbose mode
+```
+
 #### Q1: take m samples from train, take entire test (m pairs in total). 
    ___Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.___
 
