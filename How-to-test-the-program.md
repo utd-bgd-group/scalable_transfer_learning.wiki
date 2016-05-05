@@ -51,7 +51,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
-*** Note: m = 20 could be very slow, since the sample size is big! ***
+*** Note: m = 20 could be very slow, since the sample size is big! m = 40 will be significantly faster ***
 
    or fix the s = 600, then m = (N - 1000) / 600
    ```bash
