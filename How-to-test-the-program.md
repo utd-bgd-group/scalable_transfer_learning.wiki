@@ -1,4 +1,4 @@
-### 1. Checkout src from the repo, upload run.py, dataset/ and lib/ to cs6360 server
+### 1. Checkout the repo, upload run.py, dataset/ and lib/ to cs6360 server
 
 ### 2. Export the library file into a zip folder:
 
