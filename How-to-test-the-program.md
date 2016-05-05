@@ -6,7 +6,7 @@ It's unnecessary to upload the entire datasets, so we can just keep powersupply.
    ```bash
       zip lib/*.py lib.zip
    ```
-### 3. Tweak no_samples(m) and bag_size(s) to get the lowest NMSE
+### 3. Usage and Experiments
 
 #### Usage:
 ```bash
@@ -92,8 +92,10 @@ optional arguments:
       spark-submit run.py -b 3 -t 12000 -s 600 -m 10 -n 10
    ``` 
 
-### Our Test Plan:
+### Experiments:
+The goal of our experiments is to tweak no_samples(m) and bag_size(s) to get the lowest NMSE
 
+#### Split Plans:
 For dataset powersupply.arff, how should we split the data set?
 
 #### for Q1: big train set + small test set
@@ -106,12 +108,11 @@ train, test = (1000, N - 1000), the program will crash if I use a big train set(
 
 #### for Q3, and Q4: median train + median test (70% + 30%, 60% + 40%, 50% + 50%, 40% + 60%, 30% + 70%)
 
-We may not have time to try all, so choose one split ratio. To start with, train, test = (12000, N - 12000) is fine.
-
+We may not have time to try all, so choose one split ratio. To start with, train, test = (12000, N - 12000) is probably fine.
 
 ***
 
-#### Find best value of 'm' and 's' by running multiple experiments
+#### Test Plans
 
 #### Q1 : 
 
