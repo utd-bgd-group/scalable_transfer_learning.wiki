@@ -1,3 +1,12 @@
+### 0. Prerequisites
+#### Open your .bash_profile files, add the following lines to the end:
+
+```bash
+export PYTHONHOME=/opt/python-2.7.11
+export PYTHONPATH=/opt/python-2.7.11
+export PATH=$PYTHONHOME/bin:$PATH
+``` 
+
 ### 1. Checkout the repo, upload run.py, dataset/ and lib/ to cs6360 server
 It's unnecessary to upload the entire datasets, so we can just keep powersupply.arff in dataset/ and upload.
 
