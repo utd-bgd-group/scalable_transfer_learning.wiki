@@ -50,63 +50,63 @@ optional arguments:
 #### Q1: take m samples from train, take entire test (m pairs in total). 
 **Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.**
 
-   fix m = 20, then s = (N - 1000) / m
+   **fix m = 20**, then s = (N - 1000) / m, x = 1000, n = 1
    
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
 *** Note: m = 20 could be very slow, since the sample size is big! m = 40 will be significantly faster ***
 
-   or fix s = 600, then m = (N - 1000) / 600
+   or **fix s = 600**, then m = (N - 1000) / 600, x = 1000, n = 1
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -s 600
    ```
-   or fix both: s = 600, m = 20
+   or **fix both: s = 600, m = 20**, then x = 1000, n = 1
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -s 600 -m 20
    ```
 *** Empirically, when train sample size is small e.g. s=600, the program runs much faster! ***
 
 #### Q2: take entire train, take n samples from test (n pairs in total).
-   fix n = 20, then s = (N - 1000) / n
+   **fix n = 20**, then x = (N - 1000) / n, s = 1000, m = 1
    ```bash
       spark-submit run.py -b 2 -t 1000 -n 20
    ```
-   or fix s = 600, then n = (N - 1000) / s
+   or **fix x = 600**, then n = (N - 1000) / x, s = 1000, m = 1
    ```bash
-      spark-submit run.py -b 2 -t 1000 -s 600
+      spark-submit run.py -b 2 -t 1000 -x 600
    ```
-   or fix both: s = 600, n = 20
+   or **fix both: x = 600**, n = 20, then s = 1000, m = 1
    ```bash
-      spark-submit run.py -b 2 -t 1000 -r -s 600 -n 20
+      spark-submit run.py -b 2 -t 1000 -r -x 600 -n 20
    ```
 
 #### Q3: take m samples from train, take n samples from test, do cartesian product pairing (m * n pairs in total).
-   fix m = 10, n = 10, then train_s = 12000 / m, test_s = (N - 12000) / n
+   **fix m = 10, n = 10**, then s = 12000 / m, x = (N - 12000) / n
    ```bash
       spark-submit run.py -b 3 -t 12000 -m 10 -n 10
    ```
-   or fix s = 600, then m = 12000 /s, n = (N - 12000) / s
+   or **fix s = 600, x = 600**, then m = 12000 / s, n = (N - 12000) / x
    ```bash
-      spark-submit run.py -b 3 -t 12000 -s 600
+      spark-submit run.py -b 3 -t 12000 -s 600 -x 600
    ``` 
-   or fix both s = 600, m = 10, n = 10
+   or **fix both s = 600, x = 600,  m = 10, n = 10**
    ```bash
-      spark-submit run.py -b 3 -t 12000 -s 600 -m 10 -n 10
+      spark-submit run.py -b 3 -t 12000 -s 600 -x 600 -m 10 -n 10
    ``` 
 
 #### Q4: take min(m,n) samples each from train and test (min(m,n) pairs in total).
-   fix m = 10, n = 10, then train_s = 12000 / m, test_s = (N - 12000) / n
+   **fix m = 10, n = 10**, then s = 12000 / m, x = (N - 12000) / n
    ```bash
       spark-submit run.py -b 4 -t 12000 -m 10 -n 10
    ```
-   or fix s = 600, then m = 12000 /s, n = (N - 12000) / s
+   or **fix s = 600, x = 600**, then m = 12000 /s, n = (N - 12000) / x
    ```bash
-      spark-submit run.py -b 4 -t 12000 -s 600
+      spark-submit run.py -b 4 -t 12000 -s 600 -x 600
    ``` 
-   or fix both s = 600, m = 10, n = 10
+   or **fix both s = 600, x = 600**, m = 10, n = 10
    ```bash
-      spark-submit run.py -b 4 -t 12000 -s 600 -m 10 -n 10
+      spark-submit run.py -b 4 -t 12000 -s 600 -x 600 -m 10 -n 10
    ``` 
 
 ### Experiments:
