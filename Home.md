@@ -46,3 +46,6 @@
 
 9. After the discussion, it might be possible that the forked repository's owner might want to add changes to the new feature. In this case, we will checkout to the same branch in our local machine, commit it, and push it back to Github. When we visit the pull request page of the original repository, it will be automatically updated!
 
+* [Git使用流程中文版](http://www.ruanyifeng.com/blog/2015/08/git-use-process.html)
+* [How to clear messy commit history on Github](http://stackoverflow.com/questions/13716658/how-to-delete-all-commit-history-in-github)
+
