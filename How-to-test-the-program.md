@@ -53,7 +53,7 @@ optional arguments:
    ```
 *** Note: m = 20 could be very slow, since the sample size is big! m = 40 will be significantly faster ***
 
-   or fix the s = 600, then m = (N - 1000) / 600
+   or fix s = 600, then m = (N - 1000) / 600
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -s 600
    ```
@@ -68,7 +68,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 2 -t 1000 -n 20
    ```
-   or fix the s = 600, then n = (N - 1000) / s
+   or fix s = 600, then n = (N - 1000) / s
    ```bash
       spark-submit run.py -b 2 -t 1000 -s 600
    ```
@@ -96,7 +96,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 4 -t 12000 -m 10 -n 10
    ```
-   or fix the bag size to 600, then m = 12000 /s, n = (N - 12000) / s
+   or fix s = 600, then m = 12000 /s, n = (N - 12000) / s
    ```bash
       spark-submit run.py -b 4 -t 12000 -s 600
    ``` 
