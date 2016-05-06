@@ -13,7 +13,7 @@ export PATH=$PYTHONHOME/bin:$PATH
 ### 2. Export the library file into a zip folder:
 
    ```bash
-      zip lib/*.py lib.zip
+      zip lib.zip lib/*.py
    ```
 ### 3. Usage and Experiments
 
