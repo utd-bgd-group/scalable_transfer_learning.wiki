@@ -19,16 +19,16 @@ export PATH=$PYTHONHOME/bin:$PATH
 
 #### Usage:
 ```bash
-usage: run.py [-h] [-b {1,2,3,4}] [-t TRAINING] [-r] [-s BAG_SIZE]
-               [-m TRAIN_SAMPLES] [-n TEST_SAMPLES] [-i INPUT] [-o OUTPUT]
-               [-v]
+usage: test.py [-h] [-b {1,2,3,4}] [-t TRAINING] [-r] [-s BAG_SIZE]
+               [-m TRAIN_SAMPLES] [-n TEST_SAMPLES] [-x PART_SIZE]
+               [-p PART_NO] [-i INPUT] [-o OUTPUT] [-v]
 
 optional arguments:
   -h, --help            show this help message and exit
   -b {1,2,3,4}, --bagging {1,2,3,4}
                         bagging strategy
   -t TRAINING, --training TRAINING
-                        size of trainning data
+                        size of training data
   -r, --reverse         set -t as the size of test data
   -s BAG_SIZE, --bag_size BAG_SIZE
                         the sample size
@@ -36,6 +36,10 @@ optional arguments:
                         number of samples from training
   -n TEST_SAMPLES, --test_samples TEST_SAMPLES
                         number of samples from test
+  -x PART_SIZE, --part_size PART_SIZE
+                        partition size for large train or test set
+  -p PART_NO, --part_no PART_NO
+                        partition number for large train or test set
   -i INPUT, --input INPUT
                         default input file
   -o OUTPUT, --output OUTPUT
