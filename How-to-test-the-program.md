@@ -1,4 +1,4 @@
-### 0. Prerequisites
+### Prerequisites
 #### Open your .bash_profile files, add the following lines to the end:
 
 ```bash
