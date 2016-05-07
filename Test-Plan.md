@@ -74,10 +74,10 @@ x从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 spark-submit run.py -b 3 -t 18000 -s 100 -x 100 -m 20 -n 10
 ```
 ```
-spark-submit run.py -b 3 -t 18000 -s 500 -x 500 -m 20 -n 10
+spark-submit run.py -b 3 -t 18000 -s 200 -x 200 -m 20 -n 10
 ```
 ```
-spark-submit run.py -b 3 -t 18000 -s 1000 -x 1000 -m 20 -n 10
+spark-submit run.py -b 3 -t 18000 -s 300 -x 300 -m 20 -n 10
 ```
 
 #### Q4:
@@ -92,7 +92,7 @@ spark-submit run.py -b 4 -t 18000 -m 20 -n 40
 
 也可以用同样的s 和 x值，自己再试其他几种m和n的组合，比如：
 ```
-spark-submit run.py -b 4 -t 18000 -s 900 -m 30 -x 300 -n 30
+spark-submit run.py -b 4 -t 18000 -s 900 -m 10 -x 300 -n 30
 ```
 
 b. fix s 和 x
@@ -111,10 +111,10 @@ spark-submit run.py -b 4 -t 18000 -s 1000 -x 300 -m 20 -n 40
 spark-submit run.py -b 4 -t 18000 -s 100 -x 100 -m 20 -n 40
 ```
 ```
-spark-submit run.py -b 4 -t 18000 -s 500 -x 500 -m 20 -n 40
+spark-submit run.py -b 4 -t 18000 -s 200 -x 200 -m 20 -n 40
 ```
 ```
-spark-submit run.py -b 4 -t 18000 -s 1000 -x 1000 -m 20 -n 40
+spark-submit run.py -b 4 -t 18000 -s 300 -x 300 -m 20 -n 40
 ```
 
 #### Choose a different dataset, repeat the above steps
