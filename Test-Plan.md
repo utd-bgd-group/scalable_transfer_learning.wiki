@@ -50,22 +50,33 @@ ___Note:___ depends on Q1 and Q2, use the best m and n
 spark-submit run.py -b 3 -t 18000 -m 20 -n 40
 ```
 b. fix s and x
+
 当 s = 900， x = 300 时 m = 20， n = 40。现在有 m * n = 800 个 task要跑，可能会很慢，所以需要自己适当调节m 和 n。
 ```
 spark-submit run.py -b 3 -t 18000 -s 900 -x 300 -m 20 -n 10
 ```
-确定了某一种m和n的组合,比如m = 20， n = 10之后，尝试其他 s 和 x 的组合
+Q3a 确定了某一种m和n的最佳组合,比如m = 20， n = 10之后，尝试其他 s 和 x 的组合
+
 s从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+
 x从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+
+这里s和x的组合可以有很多，我建议挑几个有代表性的做实验：
 ```
-spark-submit run.py -b 3 -t 18000 -s 800 -x 400 -m 20 -n 10
+spark-submit run.py -b 3 -t 18000 -s 100 -x 100 -m 20 -n 10
+```
+```
+spark-submit run.py -b 3 -t 18000 -s 500 -x 500 -m 20 -n 10
+```
+```
+spark-submit run.py -b 3 -t 18000 -s 1000 -x 1000 -m 20 -n 10
 ```
 
 #### Q4:
 
 a. fix m = 20， n = 40
 
-类似Q3，这里task总共只有min（20，40）= 20 个，所以可以直接确定m和n。
+类似Q3，这里task的总共只有min（20，40）= 20 个，所以可以直接确定m和n。
 
 ```
 spark-submit run.py -b 4 -t 18000 -m 20 -n 40
