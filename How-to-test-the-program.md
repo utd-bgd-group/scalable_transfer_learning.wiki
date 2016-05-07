@@ -129,40 +129,5 @@ We may not have time to try all, so choose one split ratio. To start with, train
 
 ***
 
-#### Test Plans
 
-#### Q1 : 
-
-a. fix m = [20, 40, 60, 80, 100]
-
-b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
-
-#### Q2:
-
-a. fix n = [20, 40, 60, 80, 100]
-
-b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
-
-#### Q3:
-a. fix m = [20, 40, 60, 80, 100], n = [20, 40, 60, 80, 100]
-
-___Note:___ depends on Q1 and Q2, use the best m and n
-
-b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
-
-#### Q4:
-
-a. fix m = [20, 40, 60, 80, 100], n = [20, 40, 60, 80, 100]
-
-___Note:___ depends on Q1 and Q2, use the best m and n
-
-b. fix s = [100, 200, 400, 600, 800, 1000, 2000]
-
-#### Choose a different dataset, repeat the above steps
-
-If the program runs too slow, try:
-```bash
-spark-submit --verbose --executor-memory 4G --executor-cores 7 --num-executors 6 \
-run.py --your-args
-```
    
