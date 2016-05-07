@@ -1,4 +1,10 @@
 #### Test Plans
+Definition： 
+* m - number of bags taken from training set 
+* n - number of bags taken from test set 
+* s - size of a training bag
+* x - size of a test bag
+
 #### Split
 We will do a 60% + 40% split, that is, use 18000 records as training set, and the rest 12000 as test set.
 
