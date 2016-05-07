@@ -36,9 +36,12 @@ spark-submit run.py -b 2 -t 18000 -x 100 -m 10
 ```
 
 #### Q3:
-思路：
-Q1 求出当 s = 900，m = 20 的时候，误差最小
-Q2 求出当 x = 300，n = 40 的时候，误差最小
+比如：
+
+Q1求出当 s = 900，m = 20 的时候，误差最小
+
+Q2求出当 x = 300，n = 40 的时候，误差最小
+
 a. fix m = 20, n = 40
 
 ___Note:___ depends on Q1 and Q2, use the best m and n
