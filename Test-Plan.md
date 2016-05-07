@@ -24,7 +24,8 @@ spark-submit run.py -b 2 -t 18000 -x [100, 200, 300, 400, 500, 600, 700, 800, 90
 ```
 Note：这里有可能training set太大了，程序跑不了，所以要把training set分小一点。
 
-解决方案：通过调m来划分training set，这里的s可以和x不一样。（如果s和x一样的话，task太多还是可能很慢）
+解决方案：通过调m来划分training set，这里的s可以和x不一样。（如果s和x一样的话，task太多）
+
 a. 
 ```
 spark-submit run.py -b 2 -t 18000 -n 20 -m 10
