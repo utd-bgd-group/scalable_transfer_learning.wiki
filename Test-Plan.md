@@ -1,4 +1,6 @@
 #### Test Plans
+#### Split
+We will do a 60% + 40% split, that is, use 18000 records as training set, and the rest 12000 as test set.
 
 #### Q1 : 
 
