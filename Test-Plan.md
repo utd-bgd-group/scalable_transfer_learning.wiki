@@ -92,7 +92,7 @@ spark-submit run.py -b 4 -t 18000 -m 20 -n 40
 
 也可以用同样的s 和 x值，自己再试其他几种m和n的组合，比如：
 ```
-spark-submit run.py -b 4 -t 18000 -s 900 -m 30 -x 400 -n 30
+spark-submit run.py -b 4 -t 18000 -s 900 -m 30 -x 300 -n 30
 ```
 
 b. fix s 和 x
