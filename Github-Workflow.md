@@ -1,3 +1,5 @@
+# Github Workflow for Team Collaboration
+
 ## How to Fork a Repository and Create Pull Requests (v2.0)
 
 1. Identify the Github Repository that you want to contribute to, and click the "Fork" button to create a clone of the repository in your own Github account
