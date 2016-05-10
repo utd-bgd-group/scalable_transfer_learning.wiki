@@ -127,3 +127,8 @@ If the program runs too slow, try:
 spark-submit --verbose --executor-memory 4G --executor-cores 7 --num-executors 6 \
 run.py --your-args
 ```
+
+#### Note:
+The driver program is running with python 2.7.11 with numpy, scikit-learn and cvxopt installed. However, the worker node has a default version of python 2.6. This prevents us from running our program in yarn-cluster or yarn-client mode. 
+
+In order to run the tasks in parallel on multiple worker nodes, we may need to contact the TA to install python 2.7.11 with the proper libraries on all the worker nodes as well.
