@@ -46,22 +46,22 @@ spark-submit run.py -b 2 -t 18000 -x 100 -m 10
 #### Q3:
 For Example：
 
-From Q1, we know that we can get smallest nmse of beta when s = 900，m = 20
+From Q1, we know that we can get smallest nmse of beta when s = 600，m = 30
 
-From Q2, we know that we can get smallest nmse of beta when x = 300，n = 40
+From Q2, we know that we can get smallest nmse of beta when x = 900，n = 20
 
-a. fix m = 20, n = 40
+a. fix m = 30, n = 20
 
 ___Note:___ depends on Q1 and Q2, use the best m and n
 
 ```
-spark-submit run.py -b 3 -t 18000 -m 20 -n 40
+spark-submit run.py -b 3 -t 18000 -m 30 -n 20
 ```
 b. fix s and x
 
-when m = 20， n = 40, there are m * n = 800 tasks to run! In order to limit the running time to 5 minutes, we decided to adjust the value of m and n.
+when m = 30， n = 20, there are m * n = 600 tasks to run! In order to limit the running time to 5 minutes, we decided to adjust the value of m and n.
 ```
-spark-submit run.py -b 3 -t 18000 -s 900 -x 300 -m 20 -n 10
+spark-submit run.py -b 3 -t 18000 -s 600 -x 900 -m 20 -n 10
 ```
 Once we've determined one optimal combination of m and n (e.g. m=20, n=10), fix the m, n value and try other combinations of s and x.
 
@@ -82,23 +82,23 @@ spark-submit run.py -b 3 -t 18000 -s 300 -x 300 -m 20 -n 10
 
 #### Q4:
 
-a. fix m = 20， n = 40
+a. fix m = 30， n = 20
 
 Similar to Q3，we need to determine the best m and n first.
 
-Here the total number of task is min（20，40）= 20, so we only have 20 tasks to run
+Here the total number of task is min（30，20）= 20, so we only have 20 tasks to run
 ```
-spark-submit run.py -b 4 -t 18000 -m 20 -n 40
+spark-submit run.py -b 4 -t 18000 -m 30 -n 20
 ```
 
 We can try a few more combinations of m and n with the same bag size s and x as above.
 ```
-spark-submit run.py -b 4 -t 18000 -s 900 -m 10 -x 300 -n 10
+spark-submit run.py -b 4 -t 18000 -s 600 -m 10 -x 900 -n 10
 ```
 
 b. fix s 和 x
 
-Once we've determined one optimal combination of m and n (e.g. m=20, n=40), fix the m, n value and try other combinations of s and x.
+Once we've determined one optimal combination of m and n (e.g. m=30, n=20), fix the m, n value and try other combinations of s and x.
 
 s is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
@@ -106,7 +106,7 @@ x is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
 Once we've provide the bag size s and x, we can set the same value 20 for m and n, meaning that we randomly took 20 pair of bags each from train and test set.
 ```
-spark-submit run.py -b 4 -t 18000 -s 900 -x 300 -m 20 -n 20
+spark-submit run.py -b 4 -t 18000 -s 600 -x 900 -m 20 -n 20
 ```
 
 There are a lot of combinations of s and x, here we show only a few possibilities
