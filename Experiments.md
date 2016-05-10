@@ -51,18 +51,17 @@ From Q1, we know that we can get smallest nmse of beta when s = 600，m = 30
 From Q2, we know that we can get smallest nmse of beta when x = 900，n = 20
 
 a. fix m = 30, n = 20
-
-___Note:___ depends on Q1 and Q2, use the best m and n
-
 ```
 spark-submit run.py -b 3 -t 18000 -m 30 -n 20
 ```
-b. fix s and x
 
-when m = 30， n = 20, there are m * n = 600 tasks to run! In order to limit the running time to 5 minutes, we decided to adjust the value of m and n.
+**Note:** when m = 30， n = 20, there are m * n = 600 tasks to run! In order to limit the running time to 5 minutes, we decided to adjust the value of m and n.
 ```
 spark-submit run.py -b 3 -t 18000 -s 600 -x 900 -m 20 -n 10
 ```
+
+b. fix s and x
+
 Once we've determined one optimal combination of m and n (e.g. m=20, n=10), fix the m, n value and try other combinations of s and x.
 
 s is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
