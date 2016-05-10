@@ -63,6 +63,8 @@ optional arguments:
 #### Q1: take m samples from train, take entire test (m pairs in total). 
 **Note: Here I split data set of size N into a train set of size N-1000 and a test set of size 1000.**
 
+**Assume N = 30000, then (N - 1000) = 29000**
+
    **fix m = 20**, then s = (N - 1000) / m, x = 1000, n = 1
    
    ```bash
