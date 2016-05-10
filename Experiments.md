@@ -47,6 +47,7 @@ spark-submit run.py -b 2 -t 18000 -x 100 -m 10
 For Example：
 
 From Q1, we know that we can get smallest nmse of beta when s = 900，m = 20
+
 From Q2, we know that we can get smallest nmse of beta when x = 300，n = 40
 
 a. fix m = 20, n = 40
@@ -58,7 +59,7 @@ spark-submit run.py -b 3 -t 18000 -m 20 -n 40
 ```
 b. fix s and x
 
-当 s = 900， x = 300 时 m = 20， n = 40。There are m * n = 800 tasks to run, so we adjust m and n to reduce the running time。
+when m = 20， n = 40, there are m * n = 800 tasks to run! In order to limit the running time to 5 minutes, we decided to adjust the value of m and n.
 ```
 spark-submit run.py -b 3 -t 18000 -s 900 -x 300 -m 20 -n 10
 ```
