@@ -1,4 +1,4 @@
-# Github Workflow for Team Collaboration
+# Git Workflow for Team Collaboration
 
 ## How to Fork a Repository and Create Pull Requests (v2.0)
 
