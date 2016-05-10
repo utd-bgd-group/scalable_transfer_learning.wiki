@@ -61,10 +61,14 @@ optional arguments:
 ```
 
 #### Q1: take m samples from train, take entire test (m pairs in total). 
-**Note: Here I use -r to split data set of size N into a train set of size N-1000 and a test set of size 1000.**
+**Note: Here I split data set of size N into a train set of size N-1000 and a test set of size 1000.**
 
    **fix m = 20**, then s = (N - 1000) / m, x = 1000, n = 1
    
+   ```bash
+      spark-submit run.py -b 1 -t 29000 -r -m 20
+   ```
+   Or you can use the shortcut -r to take 1000 records as test set and N-1000 records as training set:
    ```bash
       spark-submit run.py -b 1 -t 1000 -r -m 20
    ```
@@ -72,11 +76,11 @@ optional arguments:
 
    or **fix s = 600**, then m = (N - 1000) / 600, x = 1000, n = 1
    ```bash
-      spark-submit run.py -b 1 -t 1000 -r -s 600
+      spark-submit run.py -b 1 -t 29000 -s 600
    ```
    or **fix both: s = 600, m = 20**, then x = 1000, n = 1
    ```bash
-      spark-submit run.py -b 1 -t 1000 -r -s 600 -m 20
+      spark-submit run.py -b 1 -t 29000 -s 600 -m 20
    ```
 *** Empirically, when train sample size is small e.g. s=600, the program runs much faster! ***
 
