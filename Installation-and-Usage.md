@@ -1,10 +1,15 @@
 ### Prerequisites
-#### Open your .bash_profile files, add the following lines to the end:
+#### Open your ~/.bash_profile files, add the following lines to the end:
 
 ```bash
 export PYTHONHOME=/opt/python-2.7.11
 export PYTHONPATH=/opt/python-2.7.11
 export PATH=$PYTHONHOME/bin:$PATH
+```
+
+Type in the following command to let the new bash profile take effect:
+```bash
+source ~/.bash_profile
 ``` 
 
 ### 1. Checkout the repo, upload run.py, dataset/ and lib/ to cs6360 server
