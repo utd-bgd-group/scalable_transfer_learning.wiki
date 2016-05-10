@@ -1,4 +1,4 @@
-#### Test Plans
+#### Experiments and Test Plans
 Definition： 
 * m - number of bags taken from training set 
 * n - number of bags taken from test set 
