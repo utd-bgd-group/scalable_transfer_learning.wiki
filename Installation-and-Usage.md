@@ -12,7 +12,14 @@ Type in the following command to let the new bash profile take effect:
 source ~/.bash_profile
 ``` 
 
-### 1. Checkout the repo, upload run.py, dataset/ and lib/ to cs6360 server
+### 1. Checkout the repo, upload source code and dataset to cs6360 server.
+
+To get started, we need to ensure that:
+* run.py
+* lib/
+* dataset/
+are in the current working directory.
+
 **It's unnecessary to upload the entire datasets, so we can just keep powersupply.arff in dataset/ and upload.**
 
 ### 2. Export the library file into a zip folder:
