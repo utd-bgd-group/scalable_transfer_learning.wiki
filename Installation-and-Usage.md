@@ -18,6 +18,7 @@ To get started, we need to ensure that:
 * run.py
 * lib/
 * dataset/
+
 are in the current working directory.
 
 **It's unnecessary to upload the entire datasets, so we can just keep powersupply.arff in dataset/ and upload.**
