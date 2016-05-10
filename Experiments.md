@@ -104,7 +104,7 @@ s is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
 x is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
-Once we've provide the bag size s and x, we can set the same value 20 for m and n, meaning that we randomly took 20 pair of bags each from train and test set.
+Since we've provide the bag size s and x, we can set the same value 20 for m and n, meaning that we randomly took 20 pair of bags each from train and test set.
 ```
 spark-submit run.py -b 4 -t 18000 -s 600 -x 900 -m 20 -n 20
 ```
