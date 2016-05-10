@@ -28,6 +28,8 @@ are in the current working directory.
    ```bash
       zip lib.zip lib/*.py
    ```
+   This would be the dependencies to be bundled with the run.py file, and submitted to the spark cluster.
+
 ### 3. Usage and Experiments
 
 #### Usage:
