@@ -30,9 +30,9 @@ b. fix x
 ```
 spark-submit run.py -b 2 -t 18000 -x [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 ```
-Note：这里有可能training set太大了，程序跑不了，所以要把training set分小一点。
+Note：the training set size may be too big for kmm algorithm, so we need to divide the train into chunks and combine each chunk with the n test samples.
 
-解决方案：通过调m来划分training set，这里的s可以和x不一样。（如果s和x一样的话，task太多）
+Solution：we can provide the -m parameter to partition the training set(not random sampling).
 
 a. 
 ```
@@ -44,11 +44,10 @@ spark-submit run.py -b 2 -t 18000 -x 100 -m 10
 ```
 
 #### Q3:
-比如：
+For Example：
 
-Q1求出当 s = 900，m = 20 的时候，误差最小
-
-Q2求出当 x = 300，n = 40 的时候，误差最小
+From Q1, we know that we can get smallest nmse of beta when s = 900，m = 20
+From Q2, we know that we can get smallest nmse of beta when x = 300，n = 40
 
 a. fix m = 20, n = 40
 
@@ -59,17 +58,17 @@ spark-submit run.py -b 3 -t 18000 -m 20 -n 40
 ```
 b. fix s and x
 
-当 s = 900， x = 300 时 m = 20， n = 40。现在有 m * n = 800 个 task要跑，可能会很慢，所以需要自己适当调节m 和 n。
+当 s = 900， x = 300 时 m = 20， n = 40。There are m * n = 800 tasks to run, so we adjust m and n to reduce the running time。
 ```
 spark-submit run.py -b 3 -t 18000 -s 900 -x 300 -m 20 -n 10
 ```
-确定了某一种m和n的最佳组合,比如m = 20， n = 10之后，尝试其他 s 和 x 的组合
+Once we've determined one optimal combination of m and n (e.g. m=20, n=10), fix the m, n value and try other combinations of s and x.
 
-s从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+s is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
-x从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+x is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
-这里s和x的组合可以有很多，我建议挑几个有代表性的做实验：
+There are a lot of combinations of s and x, here we show only a few possibilities
 ```
 spark-submit run.py -b 3 -t 18000 -s 100 -x 100 -m 20 -n 10
 ```
@@ -84,31 +83,32 @@ spark-submit run.py -b 3 -t 18000 -s 300 -x 300 -m 20 -n 10
 
 a. fix m = 20， n = 40
 
-类似Q3，这里task的总共只有min（20，40）= 20 个，所以可以直接确定m和n。
+Similar to Q3，we need to determine the best m and n first.
 
+Here the total number of task is min（20，40）= 20, so we only have 20 tasks to run
 ```
 spark-submit run.py -b 4 -t 18000 -m 20 -n 40
 ```
 
-也可以用同样的s 和 x值，自己再试其他几种m和n的组合，比如：
+We can try a few more combinations of m and n with the same bag size s and x as above.
 ```
 spark-submit run.py -b 4 -t 18000 -s 900 -m 10 -x 300 -n 10
 ```
 
 b. fix s 和 x
 
-确定了m = 20 和 n = 40 之后，尝试其他s 和 x的组合。
+Once we've determined one optimal combination of m and n (e.g. m=20, n=40), fix the m, n value and try other combinations of s and x.
 
-s从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+s is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
-x从这些数里取：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
+x is taken from：[100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 2000]
 
-当提供了s和x之后，我们可以把m和n设成一样的。
+Once we've provide the bag size s and x, we can set the same value 20 for m and n, meaning that we randomly took 20 pair of bags each from train and test set.
 ```
 spark-submit run.py -b 4 -t 18000 -s 900 -x 300 -m 20 -n 20
 ```
 
-这里s和x的组合可以有很多，我建议挑几个有代表性的做实验：
+There are a lot of combinations of s and x, here we show only a few possibilities
 ```
 spark-submit run.py -b 4 -t 18000 -s 100 -x 100 -m 20 -n 20
 ```
