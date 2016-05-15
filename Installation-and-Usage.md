@@ -123,7 +123,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 4 -t 12000 -s 600 -x 600
    ``` 
-   or **fix both s = 600, x = 600**, m = 10, n = 10
+   or **fix both s = 600, x = 600, m = 10, n = 10**
    ```bash
       spark-submit run.py -b 4 -t 12000 -s 600 -x 600 -m 10 -n 10
    ``` 
