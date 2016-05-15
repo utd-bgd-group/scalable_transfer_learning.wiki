@@ -95,7 +95,7 @@ optional arguments:
    ```bash
       spark-submit run.py -b 2 -t 1000 -x 600
    ```
-   or **fix both: x = 600**, n = 20, then s = 1000, m = 1
+   or **fix both: x = 600, n = 20**, then s = 1000, m = 1
    ```bash
       spark-submit run.py -b 2 -t 1000 -x 600 -n 20
    ```
