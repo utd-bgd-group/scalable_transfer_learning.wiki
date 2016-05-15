@@ -97,7 +97,7 @@ optional arguments:
    ```
    or **fix both: x = 600**, n = 20, then s = 1000, m = 1
    ```bash
-      spark-submit run.py -b 2 -t 1000 -r -x 600 -n 20
+      spark-submit run.py -b 2 -t 1000 -x 600 -n 20
    ```
 
 #### Q3: take m samples from train, take n samples from test, do cartesian product pairing (m * n pairs in total).
