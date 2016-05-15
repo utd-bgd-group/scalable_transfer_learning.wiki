@@ -68,7 +68,7 @@ optional arguments:
    **fix m = 20**, then s = (N - 1000) / m, x = 1000, n = 1
    
    ```bash
-      spark-submit run.py -b 1 -t 29000 -r -m 20
+      spark-submit run.py -b 1 -t 29000 -m 20
    ```
    Or you can use the shortcut -r to take 1000 records as test set and N-1000 records as training set:
    ```bash
